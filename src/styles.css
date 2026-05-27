@@ -2,6 +2,38 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-  @apply text-slate-800;
+@layer base {
+  body {
+    @apply bg-slate-100 text-slate-800 antialiased;
+  }
+
+  input:not([type='checkbox']),
+  select,
+  textarea {
+    @apply min-h-10 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm transition placeholder:text-slate-400;
+  }
+
+  input:not([type='checkbox']):focus,
+  select:focus,
+  textarea:focus {
+    @apply border-primary outline-none ring-2 ring-primary/20;
+  }
+
+  input[type='checkbox'] {
+    @apply h-4 w-4 rounded border-slate-300 text-primary accent-primary;
+  }
+}
+
+@layer components {
+  .form-grid {
+    @apply grid grid-cols-1 gap-4 md:grid-cols-2;
+  }
+
+  .form-grid-wide {
+    @apply grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3;
+  }
+
+  .check-row {
+    @apply flex items-start gap-3 rounded-md border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-700;
+  }
 }

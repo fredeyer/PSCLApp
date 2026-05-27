@@ -7,9 +7,9 @@ interface Props {
 }
 
 const sacramentFields: Array<{ key: keyof RegistrationFormData['sacramentStatus']; label: string }> = [
-  { key: 'baptism', label: 'BaptÃªme' },
+  { key: 'baptism', label: 'Baptême' },
   { key: 'firstPardon', label: '1er pardon' },
-  { key: 'firstCommunion', label: 'PremiÃ¨re communion' },
+  { key: 'firstCommunion', label: 'Première communion' },
   { key: 'professionOfFaith', label: 'Profession de foi' },
   { key: 'confirmation', label: 'Confirmation' }
 ];
@@ -17,10 +17,10 @@ const sacramentFields: Array<{ key: keyof RegistrationFormData['sacramentStatus'
 export function SacramentsSection({ register }: Props) {
   return (
     <Card title="Sacrements et profession de foi">
-      <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
+      <div className="form-grid">
         {sacramentFields.map((field) => (
-          <label key={field.key} className="text-sm">
-            <input type="checkbox" className="mr-2" {...register(`sacramentStatus.${field.key}`)} />
+          <label key={field.key} className="check-row">
+            <input type="checkbox" {...register(`sacramentStatus.${field.key}`)} />
             {field.label}
           </label>
         ))}

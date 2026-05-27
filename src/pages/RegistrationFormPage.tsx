@@ -68,9 +68,17 @@ export function RegistrationFormPage({ mode }: { mode: 'create' | 'edit' }) {
     navigate(`/inscriptions/${created.id}`);
   };
 
+  const pageTitle = mode === 'edit' ? 'Modifier inscription' : 'Nouvelle inscription';
+
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-      <h2 className="text-lg font-semibold">{mode === 'edit' ? 'Modifier inscription' : 'Nouvelle inscription'}</h2>
+    <form onSubmit={handleSubmit(onSubmit)} className="mx-auto max-w-6xl space-y-5">
+      <div className="rounded-lg border border-slate-200 bg-white px-6 py-5 shadow-sm">
+        <p className="text-xs font-semibold uppercase tracking-wide text-primary">Formulaire d'inscription</p>
+        <h2 className="mt-1 text-2xl font-bold text-slate-950">{pageTitle}</h2>
+        <p className="mt-2 max-w-3xl text-sm text-slate-600">
+          Complétez les informations par section afin de conserver un dossier clair et facile à relire.
+        </p>
+      </div>
 
       <GeneralInfoSection register={register} errors={errors} />
       <IdentitySection register={register} errors={errors} />
@@ -80,8 +88,12 @@ export function RegistrationFormPage({ mode }: { mode: 'create' | 'edit' }) {
       <BaptismSection register={register} />
       <AdminSection register={register} />
 
-      <button disabled={isSubmitting} className="rounded bg-primary px-4 py-2 text-white" type="submit">
-        {mode === 'edit' ? 'Mettre Ã  jour' : 'Enregistrer'}
+      <button
+        disabled={isSubmitting}
+        className="rounded-md bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-blue-950 focus:outline-none focus:ring-2 focus:ring-primary/30 disabled:cursor-not-allowed disabled:opacity-60"
+        type="submit"
+      >
+        {mode === 'edit' ? 'Mettre à jour' : 'Enregistrer'}
       </button>
     </form>
   );

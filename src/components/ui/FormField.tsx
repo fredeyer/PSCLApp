@@ -9,10 +9,10 @@ type Props = {
 
 export function FormField({ label, error, children }: Props) {
   return (
-    <label className="block space-y-1">
-      <span className="text-sm font-medium">{label}</span>
+    <label className="block space-y-1.5">
+      <span className="text-sm font-semibold text-slate-700">{label}</span>
       {children}
-      {error && <span className="text-xs text-red-600">{error.message}</span>}
+      {error && <span className="block text-xs font-medium text-red-600">{error.message}</span>}
     </label>
   );
 }
