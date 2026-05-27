@@ -11,14 +11,14 @@ interface Props {
 
 export function GeneralInfoSection({ register, errors }: Props) {
   return (
-    <Card title="Informations gÃ©nÃ©rales d'inscription">
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-        <FormField label="AnnÃ©e d'inscription" error={errors.registrationYear}>
-          <input className="w-full rounded border px-2 py-1" type="number" {...register('registrationYear')} />
+    <Card title="Informations générales d'inscription">
+      <div className="form-grid">
+        <FormField label="Année d'inscription" error={errors.registrationYear}>
+          <input type="number" {...register('registrationYear')} />
         </FormField>
 
         <FormField label="Parcours de formation" error={errors.formationTrack}>
-          <select className="w-full rounded border px-2 py-1" {...register('formationTrack')}>
+          <select {...register('formationTrack')}>
             {formationTrackOptions.map((option) => (
               <option key={option.value} value={option.value}>
                 {option.label}

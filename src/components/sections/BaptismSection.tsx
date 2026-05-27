@@ -8,26 +8,26 @@ interface Props {
 
 export function BaptismSection({ register }: Props) {
   return (
-    <Card title="Informations sur le baptÃªme">
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-        <label className="text-sm">
-          Date de baptÃªme
-          <input type="date" className="mt-1 w-full rounded border px-2 py-1" {...register('baptismInfo.baptismDate')} />
+    <Card title="Informations sur le baptême">
+      <div className="form-grid">
+        <label className="block space-y-1.5 text-sm font-semibold text-slate-700">
+          Date de baptême
+          <input type="date" {...register('baptismInfo.baptismDate')} />
         </label>
 
-        <label className="self-end text-sm">
-          <input type="checkbox" className="mr-2" {...register('baptismInfo.baptismCertificateProvided')} />
-          Copie du certificat de baptÃªme fournie
+        <label className="check-row self-end">
+          <input type="checkbox" {...register('baptismInfo.baptismCertificateProvided')} />
+          Copie du certificat de baptême fournie
         </label>
 
-        <input className="rounded border px-2 py-1" placeholder="Nom de la paroisse" {...register('baptismInfo.baptismParishName')} />
-        <input className="rounded border px-2 py-1" placeholder="Adresse de la paroisse" {...register('baptismInfo.baptismParishAddress')} />
-        <input className="rounded border px-2 py-1" placeholder="Courriel de la paroisse" {...register('baptismInfo.baptismParishEmail')} />
-        <input className="rounded border px-2 py-1" placeholder="Signature" {...register('signature')} />
+        <input placeholder="Nom de la paroisse" {...register('baptismInfo.baptismParishName')} />
+        <input placeholder="Adresse de la paroisse" {...register('baptismInfo.baptismParishAddress')} />
+        <input placeholder="Courriel de la paroisse" {...register('baptismInfo.baptismParishEmail')} />
+        <input placeholder="Signature" {...register('signature')} />
 
-        <label className="text-sm">
+        <label className="block space-y-1.5 text-sm font-semibold text-slate-700">
           Date de signature
-          <input type="date" className="mt-1 w-full rounded border px-2 py-1" {...register('signatureDate')} />
+          <input type="date" {...register('signatureDate')} />
         </label>
       </div>
     </Card>
